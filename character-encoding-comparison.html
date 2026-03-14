@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Encoding Comparison</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+        .intro {
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .intro p {
+            margin: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .code-section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.25rem;
+        }
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 6px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            table {
+                font-size: 14px;
+            }
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Character Encoding Comparison</h1>
+
+        <div class="intro">
+            <p>
+                <strong>Character encoding</strong> is a system that maps characters (letters, numbers, symbols) to numeric values that computers can store and transmit. Different encodings use different mappings and byte lengths. Understanding encoding is essential in programming and web development because incorrect encoding causes garbled text (e.g., "Ã©" instead of "é"), breaks internationalization, and can introduce security vulnerabilities. Choosing the right encoding ensures your application displays text correctly for users worldwide.
+            </p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Encoding Name</th>
+                    <th>Bytes per Character</th>
+                    <th>Supported Languages</th>
+                    <th>Advantages</th>
+                    <th>Disadvantages</th>
+                    <th>Typical Use Cases</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>ASCII</td>
+                    <td>1 byte (7 bits used)</td>
+                    <td>English and basic symbols only (128 characters)</td>
+                    <td>Simple, universal, small size</td>
+                    <td>No accented characters or non-Latin scripts</td>
+                    <td>Legacy systems, plain text files, basic English</td>
+                </tr>
+                <tr>
+                    <td>UTF-8</td>
+                    <td>1–4 bytes (variable)</td>
+                    <td>All languages (Unicode)</td>
+                    <td>ASCII-compatible, compact for Latin text, widely supported</td>
+                    <td>Variable length complicates indexing; 2–4 bytes for many scripts</td>
+                    <td>Web pages, APIs, JSON, XML, databases, most modern software</td>
+                </tr>
+                <tr>
+                    <td>UTF-16</td>
+                    <td>2 or 4 bytes (variable)</td>
+                    <td>All languages (Unicode)</td>
+                    <td>Fixed 2 bytes for BMP; native in some systems (Windows, Java)</td>
+                    <td>Not ASCII-compatible; byte order (BOM) issues; wasteful for ASCII-heavy text</td>
+                    <td>Windows APIs, Java strings, some legacy systems</td>
+                </tr>
+                <tr>
+                    <td>UTF-32</td>
+                    <td>4 bytes (fixed)</td>
+                    <td>All languages (Unicode)</td>
+                    <td>Fixed length; simple indexing; one code point per character</td>
+                    <td>4× size of UTF-8 for Latin text; inefficient for storage</td>
+                    <td>Internal processing, memory representation, some APIs</td>
+                </tr>
+                <tr>
+                    <td>ISO-8859-1</td>
+                    <td>1 byte</td>
+                    <td>Western European (Latin-1)</td>
+                    <td>Fixed 1 byte; covers most Western European characters</td>
+                    <td>Limited to 256 characters; no Asian or Eastern European scripts</td>
+                    <td>Legacy web pages, older European systems</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <section class="code-section">
+            <h2>Example HTML Code Using UTF-8</h2>
+            <div class="code-block">&lt;meta charset="UTF-8"&gt;</div>
+        </section>
+    </div>
+</body>
+</html>
